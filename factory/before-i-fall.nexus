@@ -1,0 +1,140 @@
+{
+  "id": "before-i-fall",
+  "kind": "producer",
+  "version": "1",
+  "description": "Produces a native NexusEngine 0.0.5 Authoring Project and seven scene game-data packets. Uses the Configured Scene Runtime; parkour-specific behavior is game-owned.",
+  "inputs": {
+    "worldSeed": "integer",
+    "startingGrip": "number",
+    "difficulty": "number"
+  },
+  "outputs": {
+    "authoringProject": "nexusengine.studio-project/2",
+    "campaignScenes": "array",
+    "validationReport": "object"
+  },
+  "steps": [
+    {
+      "id": "campaign",
+      "use": "build_campaign_manifest",
+      "version": "1",
+      "bind": {
+        "seed": "input.worldSeed"
+      },
+      "after": [],
+      "agent": {
+        "id": "design",
+        "version": "1"
+      }
+    },
+    {
+      "id": "projects",
+      "use": "build_native_scene_projects",
+      "version": "1",
+      "bind": {
+        "campaign": "campaign",
+        "grip": "input.startingGrip"
+      },
+      "after": [
+        "campaign"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      }
+    },
+    {
+      "id": "composition",
+      "use": "resolve_engine_compositions",
+      "version": "1",
+      "bind": {
+        "projects": "projects"
+      },
+      "after": [
+        "projects"
+      ],
+      "agent": {
+        "id": "craft",
+        "version": "1"
+      }
+    },
+    {
+      "id": "validate",
+      "use": "validate_campaign",
+      "version": "1",
+      "bind": {
+        "projects": "projects",
+        "composition": "composition"
+      },
+      "after": [
+        "composition"
+      ],
+      "agent": {
+        "id": "craft",
+        "version": "1"
+      }
+    }
+  ],
+  "defaults": {
+    "worldSeed": 20261222,
+    "startingGrip": 100,
+    "difficulty": 1
+  },
+  "engine": {
+    "package": "nexusengine",
+    "version": "0.0.5",
+    "runtimeKit": "nexusengine/kits/simulation/configured-scene-runtime",
+    "projectFormat": "nexusengine.studio-project/2"
+  },
+  "campaign": [
+    {
+      "id": "valley",
+      "name": "The First Handhold",
+      "order": 0,
+      "description": "Lush foothills; learn movement, grip, rest and the first leap.",
+      "difficulty": 1
+    },
+    {
+      "id": "old-watch",
+      "name": "The Old Watch",
+      "order": 1,
+      "description": "B001 watchtower; ladder, balconies, scaffolds and roof.",
+      "difficulty": 1.32
+    },
+    {
+      "id": "broken-cliffs",
+      "name": "Broken Cliffs",
+      "order": 2,
+      "description": "Basalt columns, wind vents, broken bridges and wall traversal.",
+      "difficulty": 1.6400000000000001
+    },
+    {
+      "id": "waterfall-ruins",
+      "name": "Waterfall Ruins",
+      "order": 3,
+      "description": "Aqueducts, waterfalls, misty ledges and grapple routes.",
+      "difficulty": 1.96
+    },
+    {
+      "id": "guardian-fortress",
+      "name": "Guardian Fortress",
+      "order": 4,
+      "description": "Patrol towers, battlements and guarded traversal.",
+      "difficulty": 2.2800000000000002
+    },
+    {
+      "id": "cloud-spires",
+      "name": "Cloud Spires",
+      "order": 5,
+      "description": "Floating alpine spires, wind tunnels and long aerial transfers.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "last-ridge",
+      "name": "The Last Ridge",
+      "order": 6,
+      "description": "Summit citadel and three-phase Sky Titan encounter.",
+      "difficulty": 2.92
+    }
+  ]
+}

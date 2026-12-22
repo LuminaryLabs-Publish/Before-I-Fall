@@ -1,0 +1,17 @@
+{
+  "id": "last-ridge",
+  "kind": "scene",
+  "version": "1",
+  "biome": "summit citadel",
+  "goal": "Climb the Sky Titan and break its cores.",
+  "traversal": [
+    "boss-body-climb",
+    "armor-plate-leaps",
+    "core-strike",
+    "summit-mantle"
+  ],
+  "boss": {
+    "id": "sky-titan",
+    "phases": 3
+  }
+}

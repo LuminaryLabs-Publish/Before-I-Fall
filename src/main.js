@@ -1,0 +1,2 @@
+import "./style.css";import manifest from "../factory/before-i-fall.nexus" with {type:"json"};import {startCampaign} from "./runtime/campaign-host.js";
+const packets=await (await fetch("/campaign-scenes.json")).json();const hud=document.querySelector("#hud");const campaign=startCampaign(manifest,packets,s=>{hud.textContent=s.scene+" · "+s.score+" points · "+s.secondsLeft+"s";});document.querySelector("#restart").onclick=()=>location.reload();window.addEventListener("beforeunload",()=>campaign.dispose());

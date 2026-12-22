@@ -1,0 +1,2 @@
+import {readFile} from "node:fs/promises";import {SceneProject} from "nexusengine/kits/simulation/configured-scene-runtime/project";
+const snap=JSON.parse(await readFile("build/before-i-fall.studio-project.nexus","utf8"));const p=new SceneProject();p.load(snap);const v=p.validate();if(v.errors)throw Error(JSON.stringify(v));for(const s of p.meta.scenes){const b=p.meta.bindings[s.id],nodes=p.nodes(s.id);if(!nodes.some(n=>b[n.id]?.player)||!nodes.some(n=>b[n.id]?.finish))throw Error("Missing player/finish in "+s.id);}console.log("NEXUS PROJECT VALID",p.meta.scenes.length);

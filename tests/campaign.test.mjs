@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {createCampaign} from "../src/game/progression/campaign.js";
+test("campaign unlocks the next scene on completion",()=>{const store={v:null,getItem(){return this.v},setItem(k,v){this.v=v},removeItem(){this.v=null}};const c=createCampaign([{id:"valley"},{id:"watch"}],store);assert.equal(c.current().id,"valley");c.complete("valley");assert.equal(c.current().id,"watch");});

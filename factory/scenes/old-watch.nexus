@@ -1,0 +1,19 @@
+{
+  "id": "old-watch",
+  "kind": "scene",
+  "version": "1",
+  "biome": "sandstone watchtower",
+  "goal": "Climb B001 and light the beacon.",
+  "traversal": [
+    "ladder",
+    "wall-run",
+    "scaffold-jumps",
+    "balcony-leaps",
+    "roof-mantle"
+  ],
+  "enemies": [
+    "stone-sentinel",
+    "cliff-stalker"
+  ],
+  "collectibles": 6
+}

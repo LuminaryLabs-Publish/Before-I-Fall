@@ -1,0 +1,17 @@
+{
+  "id": "cloud-spires",
+  "kind": "scene",
+  "version": "1",
+  "biome": "floating alpine spires",
+  "goal": "Traverse the cloud sea.",
+  "traversal": [
+    "long-wall-run",
+    "grapple-chain",
+    "wind-launch",
+    "falling-platforms"
+  ],
+  "enemies": [
+    "wind-wraith",
+    "sky-wasp"
+  ]
+}

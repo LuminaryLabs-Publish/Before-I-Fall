@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {createGripController} from "../src/game/climbing/grip-controller.js";
+test("grip drains while climbing and recovers while resting",()=>{const g=createGripController({startingGrip:50,drainPerSecond:10,restRecoveryPerSecond:20});g.attach("wall");g.step(1,{climbing:true});assert.equal(g.state.grip,49.5);g.step(1,{resting:true});assert.equal(g.state.grip,50.5);});
+test("exhaustion releases the wall",()=>{const g=createGripController({startingGrip:1,drainPerSecond:100});g.attach("wall");g.step(.05,{climbing:true});assert.equal(g.state.attached,false);});

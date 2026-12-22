@@ -1,21 +1,12 @@
 # BEFORE I FALL
 
-A toon-shaded 3D climbing and parkour adventure built as a game project on **NexusEngine 0.0.5**.
+A toon-shaded third-person climbing adventure built as a game project on NexusEngine 0.0.5.
 
-This repository is the authoritative game project. NexusEngine remains an external, pinned dependency; no engine source or GitHub Actions workflows are modified here.
-
-## Current delivery
-
-The first commit establishes the native game-factory architecture, seven scene definitions, a reproducible SceneProject generator, the configured-scene runtime host, and validation scripts. The previous standalone browser prototype is retained as a design reference only; it is not the authoritative runtime.
-
-## Requirements
-
-- Node.js 20+
-- npm
-- NexusEngine 0.0.5 (pinned Git dependency)
-- Three.js 0.186.1
+## Repository contract
+This is the authoritative game repository. NexusEngine is an external pinned dependency. Game-specific mechanics and content live here; no engine source is copied or modified.
 
 ## Bootstrap
+Requires Node.js 20+.
 
 ```bash
 npm install
@@ -24,25 +15,20 @@ npm run validate
 npm run dev
 ```
 
-## Game architecture
+## Architecture
+- `factory/before-i-fall.nexus`: campaign factory and seven-scene graph.
+- `factory/scenes/*.nexus`: scene-specific design and traversal contracts.
+- `src/factory/build-project.mjs`: creates a native `nexusengine.studio-project/2` project through `SceneProject`.
+- `src/runtime/campaign-host.js`: loads scene game-data through the Configured Scene Runtime browser host.
+- `src/game/`: game-owned grip, encounter and progression systems.
+- `tests/`: factory-contract and game-system tests.
 
-- `factory/before-i-fall.nexus`: campaign producer and scene dependency graph.
-- `factory/scenes/*.nexus`: seven independently authored scene recipes.
-- `src/factory/build-project.mjs`: builds a native `nexusengine.studio-project/2` Authoring Project with SceneProject APIs.
-- `src/runtime/`: browser host and game-specific parkour extension boundary.
-- `src/game/`: grip climbing, rewards, enemies, progression and campaign state.
-- `tests/`: factory, scene, movement and campaign contract tests.
+## Engine boundary
+NexusEngine 0.0.5 supplies SceneProject, composition resolution, player locomotion, world contact, checkpoint/collectible/finish progression and the Configured Scene Runtime. It is not a complete parkour preset. Grip climbing, ledge resting, wall-running, grapple, combat, enemy AI, boss behavior and campaign transitions are game-owned systems.
 
-## Important engine boundary
-
-NexusEngine 0.0.5's Configured Scene Runtime provides authored-scene play, player locomotion, contact, checkpoints, collectibles, finish state, pause/reset and snapshots. It does **not** provide a complete climbing controller, grapple, combat AI or campaign scene manager. Those are game-owned systems in this repository and must not be represented as built-in engine features.
-
-The initial implementation uses the real Engine SceneProject and Configured Scene Runtime APIs. Native import, browser GPU rendering and full parkour acceptance are gated by the validation report; they are not assumed to pass merely because the project generator succeeds.
+The first delivery establishes the native project/factory and engine-backed scene runtime. Full physical traversal, GPU browser rendering and human gameplay acceptance remain qualification gates; they are not claimed as passed.
 
 ## Controls
+WASD move · Space jump · Escape pause. Parkour-specific controls are declared by the game contract and are being integrated as game-owned extensions.
 
-WASD move · Space jump · F grip/climb · Shift sprint · Q dash · E grapple · mouse look · Escape pause.
-
-## Delivery policy
-
-No NexusEngine repository changes, no GitHub Actions changes, and no public deployment are part of this repository bootstrap.
+No NexusEngine repository writes, GitHub Actions changes or public deployment are included.

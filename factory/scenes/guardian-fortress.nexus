@@ -1,0 +1,18 @@
+{
+  "id": "guardian-fortress",
+  "kind": "scene",
+  "version": "1",
+  "biome": "fortified red stone",
+  "goal": "Break through the guardian defenses.",
+  "traversal": [
+    "stealth-balcony",
+    "enemy-bounce",
+    "siege-scaffold",
+    "collapsing-bridge"
+  ],
+  "enemies": [
+    "stone-sentinel",
+    "rune-archer",
+    "boulder-golem"
+  ]
+}

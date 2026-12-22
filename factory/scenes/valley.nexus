@@ -1,0 +1,19 @@
+{
+  "id": "valley",
+  "kind": "scene",
+  "version": "1",
+  "biome": "lush foothills",
+  "goal": "Climb out of the valley; learn grip and recovery.",
+  "traversal": [
+    "walk",
+    "jump",
+    "grip-climb",
+    "lateral-traverse",
+    "rest",
+    "leap"
+  ],
+  "gripDrain": 8,
+  "restRecovery": 24,
+  "collectibles": 5,
+  "checkpoint": "first-rest-ledge"
+}

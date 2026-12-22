@@ -1,0 +1,17 @@
+{
+  "id": "broken-cliffs",
+  "kind": "scene",
+  "version": "1",
+  "biome": "wind-cut basalt",
+  "goal": "Chain wall traversals across the broken ravine.",
+  "traversal": [
+    "alternating-wall-runs",
+    "double-wall-jumps",
+    "moving-scaffold",
+    "wind-assisted-leap"
+  ],
+  "enemies": [
+    "sky-wasp",
+    "cliff-stalker"
+  ]
+}

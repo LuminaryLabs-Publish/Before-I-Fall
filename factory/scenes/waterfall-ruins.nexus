@@ -1,0 +1,17 @@
+{
+  "id": "waterfall-ruins",
+  "kind": "scene",
+  "version": "1",
+  "biome": "misty limestone aqueduct",
+  "goal": "Cross the waterfall ruins.",
+  "traversal": [
+    "wet-wall-climb",
+    "aqueduct-balance",
+    "grapple-swing",
+    "falling-water-platforms"
+  ],
+  "enemies": [
+    "rune-archer",
+    "sky-wasp"
+  ]
+}
