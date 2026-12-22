@@ -1,0 +1,234 @@
+{
+  "id": "before-i-fall-world-assets",
+  "kind": "producer",
+  "version": "1",
+  "description": "Regional game-asset producer for BEFORE I FALL. Builds named, editable NexusEngine scene assemblies for architecture, terrain dressing, traversal structures, landmarks and boss staging. Hero art refinement and Blender exports remain separate acceptance stages.",
+  "engine": {
+    "package": "nexusengine",
+    "version": "0.0.5",
+    "projectFormat": "nexusengine.studio-project/2"
+  },
+  "inputs": {
+    "worldSeed": "integer",
+    "detailProfile": "string",
+    "includeGameplayCollision": "boolean"
+  },
+  "outputs": {
+    "sceneAssetAssemblies": "array",
+    "assetBuildReport": "object"
+  },
+  "steps": [
+    {
+      "id": "terrain",
+      "use": "assemble_regional_terrain",
+      "version": "1",
+      "bind": {
+        "seed": "input.worldSeed"
+      },
+      "after": [],
+      "agent": {
+        "id": "design",
+        "version": "1"
+      }
+    },
+    {
+      "id": "architecture",
+      "use": "assemble_landmark_architecture",
+      "version": "1",
+      "bind": {
+        "terrain": "terrain"
+      },
+      "after": [
+        "terrain"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      }
+    },
+    {
+      "id": "traversal",
+      "use": "assemble_traversal_structures",
+      "version": "1",
+      "bind": {
+        "architecture": "architecture"
+      },
+      "after": [
+        "architecture"
+      ],
+      "agent": {
+        "id": "interaction",
+        "version": "1"
+      }
+    },
+    {
+      "id": "dressing",
+      "use": "assemble_environment_dressing",
+      "version": "1",
+      "bind": {
+        "seed": "input.worldSeed"
+      },
+      "after": [
+        "traversal"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      }
+    },
+    {
+      "id": "validation",
+      "use": "validate_scene_asset_bindings",
+      "version": "1",
+      "bind": {
+        "terrain": "terrain",
+        "architecture": "architecture",
+        "traversal": "traversal",
+        "dressing": "dressing"
+      },
+      "after": [
+        "dressing"
+      ],
+      "agent": {
+        "id": "craft",
+        "version": "1"
+      }
+    }
+  ],
+  "defaults": {
+    "worldSeed": 20261222,
+    "detailProfile": "high",
+    "includeGameplayCollision": true
+  },
+  "assetStandard": {
+    "authoredSource": "NexusEngine editable project; Blender hero source where geometry warrants",
+    "requiredRepresentations": [
+      "hero LOD0",
+      "LOD1",
+      "LOD2",
+      "LOD3",
+      "LOD4 silhouette",
+      "collision"
+    ],
+    "requiredEvidence": [
+      "native source reopen",
+      "multiview renders",
+      "GLB clean-scene reimport",
+      "player-scale review",
+      "parkour route review"
+    ],
+    "materialDirection": "toon-shaded fantasy with controlled sandstone, slate, timber, turquoise, moss and bronze palettes",
+    "rule": "Do not mark a primitive assembly as final hero art. Promote only after visual and runtime acceptance."
+  },
+  "regions": [
+    {
+      "id": "valley",
+      "assets": [
+        "layered foothill terrain",
+        "pine tree family",
+        "talus boulder family",
+        "trail stones",
+        "cliff ribs",
+        "rest ledges",
+        "Old Watch approach arch",
+        "camp lanterns",
+        "supply crates",
+        "wayfinding banners",
+        "sky shard clusters",
+        "checkpoint cairn"
+      ]
+    },
+    {
+      "id": "old-watch",
+      "assets": [
+        "Cliffside Watchtower B001",
+        "four corner turrets",
+        "arched window sets",
+        "stone balconies",
+        "timber scaffold system",
+        "exterior ladder",
+        "turquoise roof pavilion",
+        "rope bridge",
+        "banner poles",
+        "wall-run markers",
+        "lantern brackets",
+        "stone sentinel staging"
+      ]
+    },
+    {
+      "id": "broken-cliffs",
+      "assets": [
+        "basalt climbing columns",
+        "fractured cliff shelves",
+        "broken suspension bridge",
+        "anchor chains",
+        "wind vents",
+        "spike outcrops",
+        "rope traverse",
+        "recovery alcoves",
+        "rune markers",
+        "cliff stalker staging"
+      ]
+    },
+    {
+      "id": "waterfall-ruins",
+      "assets": [
+        "aqueduct arcade",
+        "water channel modules",
+        "waterfall sheets",
+        "ruined temple gate",
+        "mossy columns",
+        "broken stair flights",
+        "mist ledges",
+        "grapple anchors",
+        "waterwheel mechanism",
+        "rune archer staging"
+      ]
+    },
+    {
+      "id": "guardian-fortress",
+      "assets": [
+        "fortress gatehouse",
+        "battlement towers",
+        "crenellation sets",
+        "drawbridge",
+        "guard platforms",
+        "watch lanterns",
+        "armory props",
+        "siege debris",
+        "patrol route anchors",
+        "guardian staging"
+      ]
+    },
+    {
+      "id": "cloud-spires",
+      "assets": [
+        "floating rock spires",
+        "cloud monastery",
+        "suspended bridges",
+        "wind tunnel arches",
+        "sky platforms",
+        "altitude markers",
+        "hanging bells",
+        "glider flags",
+        "aerial grapple anchors",
+        "wind wraith staging"
+      ]
+    },
+    {
+      "id": "last-ridge",
+      "assets": [
+        "summit citadel",
+        "four crown towers",
+        "boss arena",
+        "Sky Titan body kit",
+        "Titan armor plates",
+        "core weak-point markers",
+        "arena breakaway platforms",
+        "summit beacon",
+        "victory gate",
+        "final reward shrine"
+      ]
+    }
+  ]
+}
