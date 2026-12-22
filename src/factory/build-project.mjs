@@ -1,7 +1,7 @@
-import {mkdir,writeFile} from "node:fs/promises";
+import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {SceneProject,newBinding} from "nexusengine/kits/simulation/configured-scene-runtime/project";
-import manifest from "../../factory/before-i-fall.nexus" with {type:"json"};
+const manifest=JSON.parse(await readFile("factory/before-i-fall.nexus","utf8"));
 const p=new SceneProject();p.create("BEFORE I FALL");const packets={};
 function object(type,name,pos,scale,binding={}){const id=p.addObject(type,null,{name,material:"slate",binding:{...newBinding(),...binding}});p.editNode(id,{transform:{translation:pos,rotation:[0,0,0,1],scale}});return id;}
 for(let i=0;i<manifest.campaign.length;i++){
@@ -23,4 +23,5 @@ const validation=p.validate();if(validation.errors)throw Error(JSON.stringify(va
 await mkdir("build",{recursive:true});await mkdir("public",{recursive:true});
 await writeFile(resolve("build/before-i-fall.studio-project.nexus"),JSON.stringify(p.snapshot(),null,2));
 await writeFile("public/campaign-scenes.json",JSON.stringify(packets));
+await writeFile("public/campaign-manifest.json",JSON.stringify(manifest));
 console.log("Native Nexus Authoring Project generated",p.snapshot().schema,p.meta.scenes.length);
