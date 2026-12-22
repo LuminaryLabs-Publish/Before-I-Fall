@@ -20,7 +20,7 @@ export function assembleSceneAssets({ object, scene }) {
   platform("High recovery shelf", [4, 15, -25], [11, 1.4, 7], true);
 
   // Climbable rock masses and deliberate route ribs.
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 4; i++) {
     const side = i % 2 ? 1 : -1;
     const y = 2 + Math.floor(i / 2) * 2.7;
     const z = -11 - Math.floor(i / 2) * 2.6;
@@ -31,15 +31,15 @@ export function assembleSceneAssets({ object, scene }) {
   }
 
   // Regional vegetation: trunks, layered crowns and rock dressing.
-  const treeCount = scene.id === "cloud-spires" ? 5 : 12;
+  const treeCount = scene.id === "valley" ? 7 : 3;
   for (let i = 0; i < treeCount; i++) {
     const x = -27 + (i * 11 % 55), z = 22 - (i * 13 % 48), h = 4.5 + (i % 4) * 1.4;
     cyl(`Pine trunk ${i + 1}`, [x, h / 2, z], 0.34, h);
-    for (let tier = 0; tier < 3; tier++)
+    for (let tier = 0; tier < 2; tier++)
       cone(`Pine crown ${i + 1} tier ${tier + 1}`, [x, h * 0.66 + tier * 1.05, z],
         1.8 - tier * 0.32, 2.5, {}, "blue");
   }
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 6; i++) {
     const x = Math.sin(i * 17.1) * 28, z = Math.cos(i * 9.7) * 27;
     sphere(`Talus boulder ${i + 1}`, [x, 0.5 + (i % 3) * 0.2, z], 0.8 + (i % 4) * 0.35, {}, "slate");
   }
