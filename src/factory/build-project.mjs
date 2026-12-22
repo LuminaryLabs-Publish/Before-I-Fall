@@ -9,12 +9,25 @@ p.create("BEFORE I FALL");
 const packets = {};
 const sceneStats = {};
 
+const primitiveMeshes = new Map();
 function object(type, name, pos, scale, binding = {}, material = "slate") {
-  const id = p.addObject(type, null, {
-    name,
-    material,
-    binding: { ...newBinding(), ...binding }
-  });
+  let id;
+  if (primitiveMeshes.has(type)) {
+    // Reuse one authored primitive mesh document for repeated instances.
+    id = p.addObject("asset", primitiveMeshes.get(type), {
+      name,
+      material,
+      binding: { ...newBinding(), ...binding }
+    });
+  } else {
+    id = p.addObject(type, null, {
+      name,
+      material,
+      binding: { ...newBinding(), ...binding }
+    });
+    const node = p.nodes().find((item) => item.id === id);
+    if (node?.meshId) primitiveMeshes.set(type, node.meshId);
+  }
   p.editNode(id, {
     transform: {
       translation: pos,
@@ -29,6 +42,7 @@ for (let i = 0; i < manifest.campaign.length; i++) {
   const scene = manifest.campaign[i];
   if (i) p.addScene(scene.name);
   const sid = p.sceneId;
+  primitiveMeshes.clear();
 
   // Compose actual named 3D environment assets from the scene's production brief.
   assembleSceneAssets({ p, object, scene, sceneIndex: i });
