@@ -16,11 +16,11 @@ for(let i=0;i<manifest.campaign.length;i++){
  const count=scene.id==="valley"?5:8;
  for(let n=0;n<count;n++)object("sphere","Sky shard "+(n+1),[-4+(n%4)*2,3+Math.floor(n/4)*4,-4-Math.floor(n/4)*5],[.22,.22,.22],{collectible:true,points:10});
  object("box","Scene exit",[0,24,-15],[2,3,2],{finish:true,collider:true});
- p.updateMeta(m=>{m.settings[sid]={seconds:600,goal:10,mode:"proximity",bounds:30,rolling:true,jumping:true,gravity:18,jumpSpeed:8,killY:-24,followCamera:true};m.world={id:"before-i-fall-world",name:"Before I Fall"};});
+ p.updateMeta(m=>{const s=m.scenes.find(x=>x.id===sid);if(s)s.name=scene.name;m.settings[sid]={seconds:600,goal:10,mode:"proximity",bounds:30,rolling:true,jumping:true,gravity:18,jumpSpeed:8,killY:-24,followCamera:true};m.world={id:"before-i-fall-world",name:"Before I Fall"};});
  packets[scene.id]={...scene,engineData:p.gameData(sid)};
 }
 const validation=p.validate();if(validation.errors)throw Error(JSON.stringify(validation));
-await mkdir("build",{recursive:true});await mkdir("dist",{recursive:true});
+await mkdir("build",{recursive:true});await mkdir("public",{recursive:true});
 await writeFile(resolve("build/before-i-fall.studio-project.nexus"),JSON.stringify(p.snapshot(),null,2));
-await writeFile("dist/campaign-scenes.json",JSON.stringify(packets));
+await writeFile("public/campaign-scenes.json",JSON.stringify(packets));
 console.log("Native Nexus Authoring Project generated",p.snapshot().schema,p.meta.scenes.length);
