@@ -17,26 +17,39 @@ concurrency:
 
 jobs:
   build:
-    name: Prepare static game
+    name: Build and validate game
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Verify game entry point
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run game tests and factory validation
+        run: npm run validate
+
+      - name: Build production game
+        run: npm run build
+
+      - name: Verify built game
         run: |
-          if [ ! -f index.html ]; then
-            echo "::error::Root index.html is missing. Add the playable BEFORE I FALL game before deploying."
-            exit 1
-          fi
+          test -s dist/index.html
+          test -s dist/campaign-manifest.json
+          test -s dist/campaign-scenes.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
 
   deploy:
     name: Publish to GitHub Pages
