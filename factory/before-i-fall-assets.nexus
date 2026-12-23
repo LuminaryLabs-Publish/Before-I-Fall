@@ -1,8 +1,8 @@
 {
   "id": "before-i-fall-world-assets",
   "kind": "producer",
-  "version": "1",
-  "description": "Regional game-asset producer for BEFORE I FALL. Builds named, editable NexusEngine scene assemblies for architecture, terrain dressing, traversal structures, landmarks and boss staging. Hero art refinement and Blender exports remain separate acceptance stages.",
+  "version": "2",
+  "description": "Produces and qualifies the B001-B009 environment asset family for BEFORE I FALL. The producer distinguishes authored candidates from visually accepted and runtime-qualified assets.",
   "engine": {
     "package": "nexusengine",
     "version": "0.0.5",
@@ -11,35 +11,41 @@
   "inputs": {
     "worldSeed": "integer",
     "detailProfile": "string",
-    "includeGameplayCollision": "boolean"
+    "renderMultiview": "boolean",
+    "generateLods": "boolean",
+    "generateCollisionCandidates": "boolean"
   },
   "outputs": {
-    "sceneAssetAssemblies": "array",
-    "assetBuildReport": "object"
+    "editableBlenderSources": "array",
+    "glbLodFamily": "array",
+    "collisionCandidates": "array",
+    "multiviewEvidence": "array",
+    "acceptanceReport": "object"
   },
   "steps": [
     {
-      "id": "terrain",
-      "use": "assemble_regional_terrain",
+      "id": "recover-source",
+      "use": "recover_blender_asset_batch",
       "version": "1",
       "bind": {
-        "seed": "input.worldSeed"
+        "batch": "B001-B009"
       },
       "after": [],
       "agent": {
-        "id": "design",
+        "id": "craft",
         "version": "1"
       }
     },
     {
-      "id": "architecture",
-      "use": "assemble_landmark_architecture",
+      "id": "finish-models",
+      "use": "finish_companion_models",
       "version": "1",
       "bind": {
-        "terrain": "terrain"
+        "sources": "recover-source",
+        "detail": "input.detailProfile"
       },
       "after": [
-        "terrain"
+        "recover-source"
       ],
       "agent": {
         "id": "art",
@@ -47,14 +53,29 @@
       }
     },
     {
-      "id": "traversal",
-      "use": "assemble_traversal_structures",
+      "id": "derive-lods",
+      "use": "generate_silhouette_preserving_lods",
       "version": "1",
       "bind": {
-        "architecture": "architecture"
+        "models": "finish-models"
       },
       "after": [
-        "architecture"
+        "finish-models"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      }
+    },
+    {
+      "id": "collision",
+      "use": "generate_gameplay_collision_candidates",
+      "version": "1",
+      "bind": {
+        "models": "finish-models"
+      },
+      "after": [
+        "finish-models"
       ],
       "agent": {
         "id": "interaction",
@@ -62,32 +83,33 @@
       }
     },
     {
-      "id": "dressing",
-      "use": "assemble_environment_dressing",
+      "id": "review",
+      "use": "render_multiview_evidence",
       "version": "1",
       "bind": {
-        "seed": "input.worldSeed"
+        "models": "finish-models",
+        "lods": "derive-lods"
       },
       "after": [
-        "traversal"
+        "derive-lods",
+        "collision"
       ],
       "agent": {
-        "id": "art",
+        "id": "craft",
         "version": "1"
       }
     },
     {
-      "id": "validation",
-      "use": "validate_scene_asset_bindings",
+      "id": "accept",
+      "use": "validate_asset_acceptance",
       "version": "1",
       "bind": {
-        "terrain": "terrain",
-        "architecture": "architecture",
-        "traversal": "traversal",
-        "dressing": "dressing"
+        "models": "finish-models",
+        "evidence": "review",
+        "collision": "collision"
       },
       "after": [
-        "dressing"
+        "review"
       ],
       "agent": {
         "id": "craft",
@@ -97,138 +119,69 @@
   ],
   "defaults": {
     "worldSeed": 20261222,
-    "detailProfile": "high",
-    "includeGameplayCollision": true
+    "detailProfile": "hero-game-asset",
+    "renderMultiview": true,
+    "generateLods": true,
+    "generateCollisionCandidates": true
   },
-  "assetStandard": {
-    "authoredSource": "NexusEngine editable project; Blender hero source where geometry warrants",
-    "requiredRepresentations": [
-      "hero LOD0",
-      "LOD1",
-      "LOD2",
-      "LOD3",
-      "LOD4 silhouette",
-      "collision"
-    ],
-    "requiredEvidence": [
-      "native source reopen",
-      "multiview renders",
-      "GLB clean-scene reimport",
-      "player-scale review",
-      "parkour route review"
-    ],
-    "materialDirection": "toon-shaded fantasy with controlled sandstone, slate, timber, turquoise, moss and bronze palettes",
-    "rule": "Do not mark a primitive assembly as final hero art. Promote only after visual and runtime acceptance."
-  },
-  "regions": [
+  "assets": [
     {
-      "id": "valley",
-      "assets": [
-        "layered foothill terrain",
-        "pine tree family",
-        "talus boulder family",
-        "trail stones",
-        "cliff ribs",
-        "rest ledges",
-        "Old Watch approach arch",
-        "camp lanterns",
-        "supply crates",
-        "wayfinding banners",
-        "sky shard clusters",
-        "checkpoint cairn"
-      ]
+      "id": "B001",
+      "name": "Cliffside Watchtower",
+      "state": "existing-hero-source"
     },
     {
-      "id": "old-watch",
-      "assets": [
-        "Cliffside Watchtower B001",
-        "four corner turrets",
-        "arched window sets",
-        "stone balconies",
-        "timber scaffold system",
-        "exterior ladder",
-        "turquoise roof pavilion",
-        "rope bridge",
-        "banner poles",
-        "wall-run markers",
-        "lantern brackets",
-        "stone sentinel staging"
-      ]
+      "id": "B002",
+      "name": "Rope Bridge",
+      "state": "companion-candidate"
     },
     {
-      "id": "broken-cliffs",
-      "assets": [
-        "basalt climbing columns",
-        "fractured cliff shelves",
-        "broken suspension bridge",
-        "anchor chains",
-        "wind vents",
-        "spike outcrops",
-        "rope traverse",
-        "recovery alcoves",
-        "rune markers",
-        "cliff stalker staging"
-      ]
+      "id": "B003",
+      "name": "Waterfall Aqueduct",
+      "state": "companion-candidate"
     },
     {
-      "id": "waterfall-ruins",
-      "assets": [
-        "aqueduct arcade",
-        "water channel modules",
-        "waterfall sheets",
-        "ruined temple gate",
-        "mossy columns",
-        "broken stair flights",
-        "mist ledges",
-        "grapple anchors",
-        "waterwheel mechanism",
-        "rune archer staging"
-      ]
+      "id": "B004",
+      "name": "Guardian Gatehouse",
+      "state": "companion-candidate"
     },
     {
-      "id": "guardian-fortress",
-      "assets": [
-        "fortress gatehouse",
-        "battlement towers",
-        "crenellation sets",
-        "drawbridge",
-        "guard platforms",
-        "watch lanterns",
-        "armory props",
-        "siege debris",
-        "patrol route anchors",
-        "guardian staging"
-      ]
+      "id": "B005",
+      "name": "Cloud Spire",
+      "state": "companion-candidate"
     },
     {
-      "id": "cloud-spires",
-      "assets": [
-        "floating rock spires",
-        "cloud monastery",
-        "suspended bridges",
-        "wind tunnel arches",
-        "sky platforms",
-        "altitude markers",
-        "hanging bells",
-        "glider flags",
-        "aerial grapple anchors",
-        "wind wraith staging"
-      ]
+      "id": "B006",
+      "name": "Alpine Pine",
+      "state": "companion-candidate"
     },
     {
-      "id": "last-ridge",
-      "assets": [
-        "summit citadel",
-        "four crown towers",
-        "boss arena",
-        "Sky Titan body kit",
-        "Titan armor plates",
-        "core weak-point markers",
-        "arena breakaway platforms",
-        "summit beacon",
-        "victory gate",
-        "final reward shrine"
-      ]
+      "id": "B007",
+      "name": "Grapple Anchor",
+      "state": "companion-candidate"
+    },
+    {
+      "id": "B008",
+      "name": "Checkpoint Shrine",
+      "state": "companion-candidate"
+    },
+    {
+      "id": "B009",
+      "name": "Traversal Props",
+      "state": "companion-candidate"
     }
-  ]
+  ],
+  "acceptance": {
+    "requirements": [
+      "editable Blender source",
+      "eight-view render set",
+      "UV and material review",
+      "LOD triangle-count reduction and silhouette preservation",
+      "player-scale review",
+      "route-specific collision",
+      "GLB clean-scene reimport",
+      "NexusEngine 0.0.5 runtime review"
+    ],
+    "promotionRule": "A generated candidate is not accepted until visual review and engine gameplay evidence pass."
+  }
 }

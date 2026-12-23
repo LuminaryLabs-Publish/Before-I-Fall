@@ -1,0 +1,14 @@
+{
+  "project": "BEFORE I FALL",
+  "batch": "B001-B009",
+  "sourceBatch": "BEFORE-I-FALL-3D-ASSET-BATCH-01.zip",
+  "state": {
+    "B001": "Blender source, five LODs and dedicated collision available; runtime integration pending",
+    "B002_B009": "Blender-authored candidate models; final UV, useful LODs, route-specific collision and human visual acceptance pending"
+  },
+  "finishingScript": "tools/finish_asset_batch.blender.py",
+  "scriptExecution": "NOT_RUN_IN_THIS_UPDATE — Blender executable not available in current execution environment",
+  "runtimeIntegration": "NOT_TESTED",
+  "humanVisualAcceptance": "PENDING",
+  "nextAcceptance": "Run finishing script with Blender 5.3, inspect all multiview renders, then integrate accepted exports into NexusEngine scenes."
+}
